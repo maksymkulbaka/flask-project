@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="uk">
-<head><meta charset="UTF-8"><title>Реєстрація</title></head>
+<head>
+ <meta charset="UTF-8">
+ <title>Реєстрація</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 <body>
-    <h2>Форма реєстрації</h2>
-    <form>
-        <label>Логін:</label><br><input type="text" name="username"><br>
-        <label>Пароль:</label><br><input type="password" name="password"><br><br>
-        <button type="submit">Зареєструватися</button>
-    </form>
+ <div class="container">
+ <h2>Форма реєстрації</h2>
+ <form method="POST" action="/register">
+ <label>Логін:</label><br>
+ <input type="text" name="username" required><br>
+ <label>Пароль:</label><br>
+<input type="password" name="password"
+required><br>
+ <button type="submit">Зареєструватися</button>
+ </form>
+ <p><a href="/">На головну</a></p>
+ </div>
 </body>
 </html>
