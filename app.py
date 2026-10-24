@@ -3,7 +3,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, g, session
 
 app = Flask(__name__)
-app.secret_key = 'super-secret-key-for-pet-project'
+app.secret_key = 'super-secret-key-for-pet-project' # better than "qwerty123"
 app.config['DATABASE'] = 'app.db'
 
 def get_db(): # Database connection function
