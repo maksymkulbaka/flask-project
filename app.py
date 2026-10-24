@@ -13,7 +13,7 @@ def get_db(): # Database connection function
     return g.db
 
 @app.teardown_appcontext
-def close_db(error):
+def close_db(error): # Database connection closing function
     db = g.pop('db', None)
     if db is not None:
         db.close()
