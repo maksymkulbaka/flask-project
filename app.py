@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = 'super-secret-key-for-pet-project'
 app.config['DATABASE'] = 'app.db'
 
-def get_db():
+def get_db(): # Database connection function
     if 'db' not in g:
         g.db = sqlite3.connect(app.config['DATABASE'])
         g.db.row_factory = sqlite3.Row
