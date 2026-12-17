@@ -10,7 +10,7 @@ def get_db(): # Database connection function
     if 'db' not in g:
         g.db = sqlite3.connect(app.config['DATABASE'])
         g.db.row_factory = sqlite3.Row
-    return g.db
+        return g.db
 
 @app.teardown_appcontext
 def close_db(error): # Database connection closing function
@@ -27,6 +27,16 @@ def init_db():
 
 init_db()
 
+@app.before_request
+def load_logged_in_user():
+    user_id = session.get('user_id')
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = get_db().execute(
+            'SELECT * FROM user WHERE id = ?', (user_id,)
+        ).fetchone()
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -38,3 +48,11 @@ def register():
 @app.route('/login')
 def login():
     return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+   session.clear()
+   return redirect(url_for('index'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
