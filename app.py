@@ -10,7 +10,7 @@ def get_db(): # Database connection function
     if 'db' not in g:
         g.db = sqlite3.connect(app.config['DATABASE'])
         g.db.row_factory = sqlite3.Row
-        return g.db
+    return g.db
 
 @app.teardown_appcontext
 def close_db(error): # Database connection closing function
