@@ -67,20 +67,26 @@ def register():
 @app.route('/login', methods=('GET', 'POST'))
 def login():
     if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+
+        if not username or not password.strip():
+            return "Заповніть усі поля."
+
         db = get_db()
 
         user = db.execute(
             'SELECT * FROM user WHERE username = ?', (username,)
         ).fetchone()
 
-        if user is None or not check_password_hash(user['password_hash'],
-                                                  password):
+        if user is None or not check_password_hash(
+            user['password_hash'], password
+        ):
             return "Невірний логін або пароль."
 
         session.clear()
         session['user_id'] = user['id']
+
         return redirect(url_for('index'))
 
     return render_template('login.html')
