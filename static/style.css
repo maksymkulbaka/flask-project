@@ -41,3 +41,23 @@ a {
  color: #007bff;
  text-decoration: none;
 }
+.status {
+ background-color: #e6f4ea;
+ color: #1e6b34;
+ padding: 10px 15px;
+ border-radius: 4px;
+ border: 1px solid #b7dfc2;
+}
+.btn-logout {
+ display: inline-block;
+ background-color: #dc3545;
+ color: white;
+ padding: 10px 15px;
+ border-radius: 4px;
+ text-align: center;
+ width: 100%;
+ box-sizing: border-box;
+}
+.btn-logout:hover {
+ background-color: #b02a37;
+}
