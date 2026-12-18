@@ -1,7 +1,7 @@
 import sqlite3
 import os
 from flask import Flask, render_template, request, redirect, url_for, g, session
-
+from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = 'super-secret-key-for-pet-project' # better than "qwerty123"
 app.config['DATABASE'] = 'app.db'
@@ -27,12 +27,41 @@ def init_db():
 
 init_db()
 
+@app.before_request
+def load_logged_in_user():
+    user_id = session.get('user_id')
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = get_db().execute(
+            'SELECT * FROM user WHERE id = ?', (user_id,)
+        ).fetchone()
+
 @app.route('/')
 def index():
     return render_template('index.html')
 
-@app.route('/register')
+@app.route('/register', methods=('GET', 'POST'))
 def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        db = get_db()
+
+        if not username or not password:
+            return "Помилка: Необхідно ввести логін та пароль."
+
+        try:
+            db.execute(
+                "INSERT INTO user (username, password_hash) VALUES (?, ?)",
+                (username, generate_password_hash(password)),
+            )
+            db.commit()
+        except sqlite3.IntegrityError:
+            return f"Ім’я користувача {username} вже зайняте."
+
+        return redirect(url_for('login'))
+
     return render_template('register.html')
 
 @app.route('/login', methods=('GET', 'POST'))
@@ -61,3 +90,11 @@ def login():
         return redirect(url_for('index'))
 
     return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+   session.clear()
+   return redirect(url_for('index'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
