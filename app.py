@@ -51,6 +51,14 @@ def register():
         if not username or not password:
             return "Помилка: Необхідно ввести логін та пароль."
 
+        if len(password) < 8:
+            return """
+                <script>
+                    alert("Пароль повинен містити не менше 8 символів.");
+                    window.history.back();
+                </script>
+            """
+
         try:
             db.execute(
                 "INSERT INTO user (username, password_hash) VALUES (?, ?)",
